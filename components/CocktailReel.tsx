@@ -151,7 +151,7 @@ function JellyCocktailRibbon() {
 }
 
 export function CocktailReel() {
-  const { cocktailQuantities, addCocktail } = useTableOrder();
+  const { cocktailQuantities, addCocktail, decrementCocktail, showToast } = useTableOrder();
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
 
@@ -463,10 +463,10 @@ export function CocktailReel() {
                 <button
                   type="button"
                   onClick={() => setSelectedCocktail(null)}
-                  className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-black/60 text-white inline-flex items-center justify-center cursor-pointer"
+                  className="absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-black/65 hover:bg-black/85 text-white inline-flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
                   aria-label="Close cocktail details"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="w-5 h-5" />
                 </button>
                 <span className="absolute bottom-3 left-5 font-display text-4xl text-[#F0441A] leading-none">
                   {selectedCocktail.index}
@@ -488,14 +488,22 @@ export function CocktailReel() {
                 <p className="mt-1 font-script text-xl text-rose-300">
                   {selectedCocktail.notes}
                 </p>
-                <p className="mt-2.5 text-sm text-[#F5EFE4]/80 leading-relaxed">
+                <p className="mt-2.5 text-sm text-[#F5EFE4]/85 leading-relaxed">
                   {selectedCocktail.description}
                 </p>
 
                 <button
                   type="button"
-                  onClick={() => addCocktail(selectedCocktail.id)}
-                  className="mt-5 w-full py-3.5 px-5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-xs font-extrabold tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
+                  onClick={() => {
+                    addCocktail(selectedCocktail.id);
+                    showToast({
+                      message: `Added ${selectedCocktail.name} to your booking`,
+                      tone: 'success',
+                      actionLabel: 'Undo',
+                      onAction: () => decrementCocktail(selectedCocktail.id),
+                    });
+                  }}
+                  className="mt-5 w-full min-h-[48px] py-3.5 px-5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-xs font-extrabold tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 transition-transform active:scale-95 cursor-pointer"
                 >
                   {(cocktailQuantities[selectedCocktail.id] || 0) > 0 ? (
                     <>

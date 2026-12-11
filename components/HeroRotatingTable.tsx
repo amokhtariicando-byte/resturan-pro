@@ -57,7 +57,7 @@ function SegmentedFlavourRow({ flavour }: { flavour: DishItem['flavour'] }) {
 }
 
 export function HeroRotatingTable() {
-  const { addDish } = useTableOrder();
+  const { addDish, showToast } = useTableOrder();
   const [stepCount, setStepCount] = useState(0);
   const [dragOffsetDeg, setDragOffsetDeg] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -156,6 +156,10 @@ export function HeroRotatingTable() {
   const handleAddToTable = () => {
     addDish(activeDish.id, detailQty);
     setJustAdded(true);
+    showToast({
+      message: `Added ${detailQty > 1 ? `${detailQty} × ` : ''}${activeDish.fullName} to your table`,
+      tone: 'success',
+    });
     window.setTimeout(() => setJustAdded(false), 2400);
   };
 
@@ -238,23 +242,25 @@ export function HeroRotatingTable() {
                   <button
                     type="button"
                     onClick={() => setDetailOpen(true)}
-                    className="inline-flex items-center gap-2 px-4 sm:px-6 py-1.5 sm:py-2.5 rounded-full bg-white hover:bg-[#FFD026] text-[#1A0805] font-wide text-[9.5px] sm:text-[11px] font-extrabold tracking-[0.14em] uppercase transition-all shadow-[0_10px_28px_rgba(0,0,0,0.3)] active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-white hover:bg-[#FFD026] text-[#1A0805] font-wide text-[9.5px] sm:text-[11px] font-extrabold tracking-[0.14em] uppercase transition-all shadow-[0_10px_28px_rgba(0,0,0,0.3)] active:scale-95 cursor-pointer"
                   >
                     <span>VIEW THE DISH</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
-                {/* Single-Row Carousel Arrows + 8-Dash Progress + Inline DRAG THE TABLE Hint (Never Wraps on 390px) */}
-                <div className="mt-2 lg:mt-6 flex items-center justify-between lg:justify-start gap-2">
-                  <div className="inline-flex items-center gap-1.5 lg:gap-2">
+                {/* Single-Row Carousel Arrows + 8-Dash Progress + Inline DRAG THE TABLE Hint (≥44px hit areas via negative margin, zero height bloat) */}
+                <div className="mt-1 lg:mt-5 flex items-center justify-between lg:justify-start gap-1">
+                  <div className="inline-flex items-center">
                     <button
                       type="button"
                       onClick={() => goToRelative(-1)}
-                      className="w-6 h-6 lg:w-9 lg:h-9 rounded-full border border-white/35 hover:border-[#FFD026] hover:bg-white/10 text-white inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      className="-ml-2 w-11 h-11 rounded-full text-white inline-flex items-center justify-center transition-transform active:scale-90 cursor-pointer shrink-0 group"
                       aria-label="Previous dish"
                     >
-                      <ArrowLeft className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
+                      <span className="w-7 h-7 lg:w-9 lg:h-9 rounded-full border border-white/40 group-hover:border-[#FFD026] group-hover:bg-white/10 inline-flex items-center justify-center transition-colors">
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                      </span>
                     </button>
 
                     <div className="flex items-center gap-1 lg:gap-1.5 px-0.5" role="tablist" aria-label="Select signature dish">
@@ -266,27 +272,33 @@ export function HeroRotatingTable() {
                           aria-selected={idx === activeIndex}
                           aria-label={dish.fullName}
                           onClick={() => goToIndex(idx)}
-                          className={`h-[2.5px] rounded-full transition-all cursor-pointer ${
-                            idx === activeIndex
-                              ? 'w-5 sm:w-7 bg-[#FFD026]'
-                              : 'w-1.5 sm:w-2.5 bg-white/30 hover:bg-white/60'
-                          }`}
-                        />
+                          className="min-h-[36px] inline-flex items-center px-[1px] cursor-pointer"
+                        >
+                          <span
+                            className={`h-[3px] rounded-full transition-all ${
+                              idx === activeIndex
+                                ? 'w-5 sm:w-7 bg-[#FFD026]'
+                                : 'w-1.5 sm:w-2.5 bg-white/35 hover:bg-white/70'
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
 
                     <button
                       type="button"
                       onClick={() => goToRelative(1)}
-                      className="w-6 h-6 lg:w-9 lg:h-9 rounded-full border border-white/35 hover:border-[#FFD026] hover:bg-white/10 text-white inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                      className="w-11 h-11 rounded-full text-white inline-flex items-center justify-center transition-transform active:scale-90 cursor-pointer shrink-0 group"
                       aria-label="Next dish"
                     >
-                      <ArrowRight className="w-3 h-3 lg:w-3.5 lg:h-3.5" />
+                      <span className="w-7 h-7 lg:w-9 lg:h-9 rounded-full border border-white/40 group-hover:border-[#FFD026] group-hover:bg-white/10 inline-flex items-center justify-center transition-colors">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </button>
                   </div>
 
                   {/* Mobile Compact Inline DRAG THE TABLE Hint */}
-                  <div className="lg:hidden inline-flex items-center gap-1 text-[8px] font-wide font-bold tracking-[0.14em] uppercase text-[#F5EFE4]/70 whitespace-nowrap shrink-0">
+                  <div className="lg:hidden inline-flex items-center gap-1 text-[8px] font-wide font-bold tracking-[0.14em] uppercase text-[#F5EFE4]/80 whitespace-nowrap shrink-0">
                     <MoveHorizontal className="w-3 h-3 text-[#FFD026]" />
                     <span>DRAG THE TABLE</span>
                   </div>
@@ -359,24 +371,24 @@ export function HeroRotatingTable() {
                   </div>
                 </div>
 
-                {/* Quantity +/- & Add to Your Table Pill */}
-                <div className="mt-2.5 lg:mt-5 flex items-center gap-2.5">
-                  <div className="inline-flex items-center rounded-full border border-white/25 bg-black/20 p-0.5 shrink-0">
+                {/* Quantity +/- & Add to Your Table Pill (≥44px touch targets) */}
+                <div className="mt-2 lg:mt-5 flex items-center gap-2">
+                  <div className="inline-flex items-center rounded-full border border-white/30 bg-black/25 shrink-0">
                     <button
                       type="button"
                       onClick={() => setDetailQty((q) => Math.max(1, q - 1))}
-                      className="w-7 h-7 lg:w-9 lg:h-9 rounded-full text-white hover:bg-white/15 inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-11 h-11 rounded-full text-white hover:bg-white/15 inline-flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="w-6 lg:w-8 text-center font-wide text-xs lg:text-sm font-bold text-white tabular-nums">
+                    <span className="w-5 lg:w-7 text-center font-wide text-xs lg:text-sm font-bold text-white tabular-nums">
                       {detailQty}
                     </span>
                     <button
                       type="button"
                       onClick={() => setDetailQty((q) => Math.min(10, q + 1))}
-                      className="w-7 h-7 lg:w-9 lg:h-9 rounded-full text-white hover:bg-white/15 inline-flex items-center justify-center transition-colors cursor-pointer"
+                      className="w-11 h-11 rounded-full text-white hover:bg-white/15 inline-flex items-center justify-center transition-colors active:scale-90 cursor-pointer"
                       aria-label="Increase quantity"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -386,16 +398,16 @@ export function HeroRotatingTable() {
                   <button
                     type="button"
                     onClick={handleAddToTable}
-                    className={`flex-1 px-4 py-2 lg:py-3 rounded-full font-wide text-[10px] sm:text-[11px] font-extrabold tracking-[0.1em] uppercase inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.32)] whitespace-nowrap ${
+                    className={`flex-1 min-h-[44px] px-4 py-2 lg:py-3 rounded-full font-wide text-[10px] sm:text-[11px] font-extrabold tracking-[0.1em] uppercase inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer shadow-[0_10px_24px_rgba(0,0,0,0.32)] whitespace-nowrap ${
                       justAdded
-                        ? 'bg-[#F5EFE4] text-[#1A0805]'
+                        ? 'bg-[#FFD026] text-[#1A0805]'
                         : 'bg-[#F5EFE4] hover:bg-[#FFD026] text-[#1A0805]'
                     }`}
                   >
                     {justAdded ? (
                       <>
                         <span>ADDED TO YOUR TABLE</span>
-                        <Check className="w-3.5 h-3.5 text-emerald-700" />
+                        <Check className="w-3.5 h-3.5 text-emerald-800" />
                       </>
                     ) : (
                       <span>

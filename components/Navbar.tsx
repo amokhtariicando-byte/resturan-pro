@@ -110,37 +110,43 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Mobile Floating Crimson Capsule Nav (Matches Mobile 00:02–00:10) */}
-          <div className="flex md:hidden items-center justify-between px-3.5 h-[44px] rounded-full bg-[#8D1225]/92 backdrop-blur-md border border-[#FFD026]/35 shadow-[0_10px_28px_rgba(20,4,8,0.42)]">
+          {/* Mobile Floating Crimson Capsule Nav (Matches Mobile 00:02–00:10, ≥44px touch targets) */}
+          <div className="flex md:hidden items-center justify-between pl-3.5 pr-1 h-[48px] rounded-full bg-[#8D1225]/92 backdrop-blur-md border border-[#FFD026]/35 shadow-[0_10px_28px_rgba(20,4,8,0.42)]">
             <button
               type="button"
               onClick={() => handleNavClick('hero-table')}
-              className="flex items-center shrink-0 cursor-pointer -my-1"
+              className="min-h-[44px] flex items-center shrink-0 cursor-pointer active:scale-95 transition-transform"
               aria-label="The Wok Home"
             >
               <BrandMark size="md" className="scale-[0.84] origin-left" />
             </button>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               {totalItems > 0 && (
                 <button
                   type="button"
                   onClick={() => handleNavClick('set-table')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFD026] text-[#1A0805] font-wide text-[10px] font-extrabold tabular-nums cursor-pointer"
-                  aria-label="View your table order"
+                  className="min-h-[44px] min-w-[44px] px-3 rounded-full inline-flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+                  aria-label={`View your table order (${totalItems} items)`}
                 >
-                  <UtensilsCrossed className="w-3 h-3" />
-                  <span>{totalItems}</span>
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFD026] text-[#1A0805] font-wide text-[10px] font-extrabold tabular-nums">
+                    <UtensilsCrossed className="w-3 h-3" />
+                    <span>{totalItems}</span>
+                  </span>
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="w-8 h-8 rounded-full border border-white/40 bg-white/10 text-white inline-flex items-center justify-center hover:bg-white/20 transition-colors cursor-pointer"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-drawer"
+                className="w-11 h-11 rounded-full text-white inline-flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
                 aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               >
-                {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                <span className="w-8 h-8 rounded-full border border-white/45 bg-white/12 inline-flex items-center justify-center">
+                  {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+                </span>
               </button>
             </div>
           </div>
@@ -151,6 +157,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}

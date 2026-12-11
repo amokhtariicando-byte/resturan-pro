@@ -768,20 +768,20 @@ export function MenuBook3D() {
           </div>
         </div>
 
-        {/* CHAPTER CHIPS NAVIGATION BAR BELOW THE BOOK (Chinese Seals on Mobile m-26..m-32, Full Labels on Desktop) */}
-        <div className="relative z-30 flex items-center justify-center gap-2 lg:gap-3 shrink-0 pt-2">
+        {/* CHAPTER CHIPS NAVIGATION BAR BELOW THE BOOK (Chinese Seals on Mobile m-26..m-32, Full Labels on Desktop, ≥44px touch targets) */}
+        <div className="relative z-30 flex items-center justify-center gap-1.5 lg:gap-3 shrink-0 pt-2">
           <button
             type="button"
             onClick={() => jumpToSpread(activeSpread - 1)}
             disabled={activeSpread <= 0}
-            className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#B50D2C] hover:bg-[#910A23] disabled:opacity-35 text-white inline-flex items-center justify-center shadow transition-colors cursor-pointer disabled:cursor-not-allowed shrink-0"
+            className="w-11 h-11 rounded-full bg-[#B50D2C] hover:bg-[#910A23] disabled:opacity-35 text-white inline-flex items-center justify-center shadow transition-transform active:scale-90 cursor-pointer disabled:cursor-not-allowed shrink-0"
             aria-label="Previous chapter"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          {/* Mobile Chinese Character Chips Pill (Exact match to m-26, m-28, m-30, m-32) */}
-          <div className="flex lg:hidden items-center gap-1 px-2 py-1 rounded-full border border-[#B50D2C]/50 bg-white shadow-sm">
+          {/* Mobile Chinese Character Chips Pill (Exact match to m-26, m-28, m-30, m-32 with 44px vertical touch area) */}
+          <div className="flex lg:hidden items-center gap-0.5 px-1.5 rounded-full border border-[#B50D2C]/50 bg-white shadow-sm">
             {CHAPTER_CHIPS.map((chip) => {
               const active = chip.spreadIndex === activeSpread;
               return (
@@ -790,13 +790,18 @@ export function MenuBook3D() {
                   type="button"
                   onClick={() => jumpToSpread(chip.spreadIndex)}
                   aria-label={chip.label}
-                  className={`w-7 h-7 rounded-full font-bold text-xs inline-flex items-center justify-center transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#FFD026] text-[#1A0805] shadow-sm scale-105'
-                      : 'text-[#5A3028] hover:text-[#B50D2C]'
-                  }`}
+                  aria-pressed={active}
+                  className="min-h-[44px] min-w-[34px] inline-flex items-center justify-center cursor-pointer active:scale-90 transition-transform"
                 >
-                  {chip.char}
+                  <span
+                    className={`w-7 h-7 rounded-full font-bold text-xs inline-flex items-center justify-center transition-all ${
+                      active
+                        ? 'bg-[#FFD026] text-[#1A0805] shadow-sm scale-105'
+                        : 'text-[#5A3028] hover:text-[#B50D2C]'
+                    }`}
+                  >
+                    {chip.char}
+                  </span>
                 </button>
               );
             })}
@@ -811,7 +816,8 @@ export function MenuBook3D() {
                   key={chip.id}
                   type="button"
                   onClick={() => jumpToSpread(chip.spreadIndex)}
-                  className={`px-3.5 py-1.5 rounded-full font-wide text-[10px] font-extrabold tracking-[0.14em] uppercase transition-all whitespace-nowrap cursor-pointer ${
+                  aria-pressed={active}
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-wide text-[10px] font-extrabold tracking-[0.14em] uppercase transition-all whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-[#FFD026] text-[#1A0805] shadow-sm'
                       : 'text-[#5A3028] hover:text-[#B50D2C]'
@@ -827,7 +833,7 @@ export function MenuBook3D() {
             type="button"
             onClick={() => jumpToSpread(activeSpread + 1)}
             disabled={activeSpread >= TOTAL_LEAVES}
-            className="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#B50D2C] hover:bg-[#910A23] disabled:opacity-35 text-white inline-flex items-center justify-center shadow transition-colors cursor-pointer disabled:cursor-not-allowed shrink-0"
+            className="w-11 h-11 rounded-full bg-[#B50D2C] hover:bg-[#910A23] disabled:opacity-35 text-white inline-flex items-center justify-center shadow transition-transform active:scale-90 cursor-pointer disabled:cursor-not-allowed shrink-0"
             aria-label="Next chapter"
           >
             <ArrowRight className="w-4 h-4" />

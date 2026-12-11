@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -39,8 +39,18 @@ export function SeatPicker3DModal() {
     setSelectedZone,
     selectedTableId,
     setSelectedTableId,
+    showToast,
     scrollToSection,
   } = useTableOrder();
+
+  useEffect(() => {
+    if (!seat3DModalOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSeat3DModalOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [seat3DModalOpen, setSeat3DModalOpen]);
 
   const [rotX, setRotX] = useState(54);
   const [rotZ, setRotZ] = useState(-14);
@@ -90,7 +100,12 @@ export function SeatPicker3DModal() {
   };
 
   const confirmAndClose = () => {
+    const zoneLabel = SEAT_ZONES.find((z) => z.id === selectedTable.zone)?.name ?? 'Sunset Deck';
     setSeat3DModalOpen(false);
+    showToast({
+      message: `Seat ${selectedTable.id} (${zoneLabel}) synced to your booking`,
+      tone: 'success',
+    });
     scrollToSection('booking');
   };
 
@@ -133,7 +148,7 @@ export function SeatPicker3DModal() {
               <button
                 type="button"
                 onClick={() => setSeat3DModalOpen(false)}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full bg-white/12 hover:bg-white/20 text-white inline-flex items-center justify-center transition-colors active:scale-95 cursor-pointer shrink-0"
                 aria-label="Close 3D seat picker"
               >
                 <X className="w-5 h-5" />
@@ -153,26 +168,26 @@ export function SeatPicker3DModal() {
                 style={{ perspective: '1150px' }}
               >
                 {/* Orbit Hint & Camera Controls */}
-                <div className="absolute top-3 left-4 z-30 flex items-center gap-2 text-[10px] font-wide font-bold tracking-[0.16em] uppercase text-[#F5EFE4]/60 pointer-events-none">
+                <div className="absolute top-3 left-4 z-30 flex items-center gap-2 text-[10px] font-wide font-bold tracking-[0.16em] uppercase text-[#F5EFE4]/80 pointer-events-none">
                   <span>DRAG TO ORBIT · TAP ANY TABLE</span>
                 </div>
 
-                <div className="absolute top-3 right-4 z-30 flex items-center gap-1.5">
+                <div className="absolute top-2 right-2 sm:top-3 sm:right-4 z-30 flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => setZoom((z) => Math.min(1.25, z + 0.1))}
-                    className="w-8 h-8 rounded-full bg-black/55 border border-white/15 hover:border-[#FFD026] text-white inline-flex items-center justify-center cursor-pointer"
-                    aria-label="Zoom in"
+                    className="w-11 h-11 rounded-full bg-black/60 border border-white/20 hover:border-[#FFD026] text-white inline-flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                    aria-label="Zoom in floor plan"
                   >
-                    <ZoomIn className="w-3.5 h-3.5" />
+                    <ZoomIn className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setZoom((z) => Math.max(0.8, z - 0.1))}
-                    className="w-8 h-8 rounded-full bg-black/55 border border-white/15 hover:border-[#FFD026] text-white inline-flex items-center justify-center cursor-pointer"
-                    aria-label="Zoom out"
+                    className="w-11 h-11 rounded-full bg-black/60 border border-white/20 hover:border-[#FFD026] text-white inline-flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                    aria-label="Zoom out floor plan"
                   >
-                    <ZoomOut className="w-3.5 h-3.5" />
+                    <ZoomOut className="w-4 h-4" />
                   </button>
                   <button
                     type="button"
@@ -181,10 +196,10 @@ export function SeatPicker3DModal() {
                       setRotZ(-14);
                       setZoom(1);
                     }}
-                    className="w-8 h-8 rounded-full bg-black/55 border border-white/15 hover:border-[#FFD026] text-white inline-flex items-center justify-center cursor-pointer"
-                    aria-label="Reset camera"
+                    className="w-11 h-11 rounded-full bg-black/60 border border-white/20 hover:border-[#FFD026] text-white inline-flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                    aria-label="Reset camera view"
                   >
-                    <RotateCcw className="w-3.5 h-3.5" />
+                    <RotateCcw className="w-4 h-4" />
                   </button>
                 </div>
 
@@ -250,16 +265,17 @@ export function SeatPicker3DModal() {
                     const isReserved = Boolean(table.reserved);
                     const shapeClasses =
                       table.shape === 'round'
-                        ? 'w-11 h-11 sm:w-14 sm:h-14 rounded-full'
+                        ? 'min-w-[44px] min-h-[44px] w-11 h-11 sm:w-14 sm:h-14 rounded-full'
                         : table.shape === 'stool'
-                          ? 'w-9 h-9 sm:w-11 sm:h-11 rounded-full'
-                          : 'w-14 h-10 sm:w-20 sm:h-12 rounded-xl';
+                          ? 'min-w-[44px] min-h-[44px] w-11 h-11 sm:w-11 sm:h-11 rounded-full'
+                          : 'min-w-[56px] min-h-[44px] w-14 h-11 sm:w-20 sm:h-12 rounded-xl';
 
                     return (
                       <button
                         key={table.id}
                         type="button"
                         disabled={isReserved}
+                        aria-pressed={isSelected}
                         onClick={() => pickTable(table)}
                         style={{
                           left: `${table.xPct}%`,
@@ -271,17 +287,17 @@ export function SeatPicker3DModal() {
                         }}
                         className={`absolute ${shapeClasses} flex flex-col items-center justify-center font-wide text-[10px] font-extrabold border-2 shadow-[0_12px_18px_rgba(0,0,0,0.65)] ${
                           isReserved
-                            ? 'bg-neutral-800/80 border-neutral-600/40 text-neutral-500 cursor-not-allowed'
+                            ? 'bg-neutral-800/85 border-neutral-600/50 text-neutral-400 cursor-not-allowed'
                             : isSelected
-                              ? 'bg-[#FFD026] border-white text-[#1A0805] shadow-[0_0_24px_rgba(255,208,38,0.75)] cursor-pointer'
+                              ? 'bg-[#FFD026] border-white text-[#1A0805] shadow-[0_0_24px_rgba(255,208,38,0.85)] ring-2 ring-[#FFD026]/50 cursor-pointer'
                               : 'bg-[#F4ECDD] hover:bg-[#FFE680] border-[#9E132B] text-[#1A0805] cursor-pointer'
                         }`}
                         aria-label={`${table.label} (${table.seats} seats)${
-                          isReserved ? ' - Reserved' : ''
+                          isReserved ? ' - Reserved' : isSelected ? ' - Selected' : ''
                         }`}
                       >
                         <span className="leading-none">{table.id}</span>
-                        <span className="text-[8px] opacity-75 leading-none mt-0.5">
+                        <span className="text-[8.5px] opacity-80 leading-none mt-0.5">
                           {isReserved ? 'FULL' : `${table.seats}P`}
                         </span>
                       </button>
@@ -356,11 +372,11 @@ export function SeatPicker3DModal() {
                 <button
                   type="button"
                   onClick={confirmAndClose}
-                  className="w-full py-3.5 px-5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-xs font-extrabold tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-[0_10px_24px_rgba(255,208,38,0.3)] cursor-pointer"
+                  className="w-full min-h-[48px] py-3.5 px-5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-xs font-extrabold tracking-[0.12em] uppercase inline-flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-[0_10px_24px_rgba(255,208,38,0.3)] cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   <span>CONFIRM SEAT ({selectedTable.id})</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>

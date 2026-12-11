@@ -271,13 +271,13 @@ export function FireAndSteamWipe() {
             </button>
           </div>
 
-          {/* MOBILE BOTTOM-CENTERED YELLOW CTA PILL (Exact match to Mobile 00:53–00:57) */}
-          <div className="md:hidden absolute bottom-3.5 inset-x-0 z-20 flex justify-center pointer-events-none">
+          {/* MOBILE BOTTOM-CENTERED YELLOW CTA PILL (Exact match to Mobile 00:53–00:57, ≥44px height) */}
+          <div className="md:hidden absolute bottom-3 inset-x-0 z-20 flex justify-center pointer-events-none">
             <button
               type="button"
               data-action="cta"
               onClick={() => scrollToSection('booking')}
-              className="pointer-events-auto px-5 py-2 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-[10px] font-extrabold tracking-[0.12em] uppercase inline-flex items-center gap-2 shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform active:scale-95 cursor-pointer"
+              className="pointer-events-auto min-h-[44px] px-5 py-2.5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-[10px] font-extrabold tracking-[0.12em] uppercase inline-flex items-center gap-2 shadow-[0_10px_28px_rgba(0,0,0,0.45)] transition-transform active:scale-95 cursor-pointer"
             >
               <span>BOOK A RESERVATION</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -296,21 +296,21 @@ export function FireAndSteamWipe() {
               type="button"
               data-action="cta"
               onClick={() => setSeat3DModalOpen(true)}
-              className="mt-2.5 px-4 py-1.5 rounded-full bg-white hover:bg-[#FFD026] text-[#1A0805] font-wide text-[10px] font-extrabold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="mt-2.5 min-h-[44px] px-4 py-2 rounded-full bg-white hover:bg-[#FFD026] text-[#1A0805] font-wide text-[10px] font-extrabold tracking-[0.12em] uppercase inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>EXPLORE THE VENUE</span>
               <ArrowRight className="w-3 h-3" />
             </button>
           </div>
 
-          {/* VERTICAL WIPE LINE & CIRCULAR DRAG HANDLE */}
+          {/* VERTICAL WIPE LINE & CIRCULAR DRAG HANDLE (48px handle) */}
           <div
             style={{ left: `${wipePct}%` }}
             className="absolute inset-y-0 z-30 -translate-x-1/2 pointer-events-none flex items-center justify-center"
           >
             <div className="w-[2px] h-full bg-white/95 shadow-[0_0_16px_rgba(0,0,0,0.65)]" />
-            <div className="absolute w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white text-[#1A0805] shadow-[0_10px_28px_rgba(0,0,0,0.5)] flex items-center justify-center border-2 border-[#FFD026]/40">
-              <MoveHorizontal className="w-4 h-4 sm:w-5 sm:h-5" />
+            <div className="absolute w-12 h-12 rounded-full bg-white text-[#1A0805] shadow-[0_10px_28px_rgba(0,0,0,0.5)] flex items-center justify-center border-2 border-[#FFD026]/50">
+              <MoveHorizontal className="w-5 h-5" />
             </div>
           </div>
         </div>

@@ -12,6 +12,7 @@ import { OffersAndMoods } from '@/components/OffersAndMoods';
 import { FireAndSteamWipe } from '@/components/FireAndSteamWipe';
 import { Footer } from '@/components/Footer';
 import { SeatPicker3DModal } from '@/components/SeatPicker3DModal';
+import { ToastStack } from '@/components/ToastStack';
 
 export default function HomePage() {
   return (
@@ -56,6 +57,9 @@ export default function HomePage() {
 
       {/* Pure CSS 3D Seat Picker Modal (triggered by BOOK IN 3D / BOOK IN 3D VIEW / EXPLORE THE VENUE) */}
       <SeatPicker3DModal />
+
+      {/* Global Feedback & Undo Toast Stack */}
+      <ToastStack />
     </>
   );
 }

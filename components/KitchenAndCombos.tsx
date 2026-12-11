@@ -16,6 +16,8 @@ export function KitchenAndCombos() {
   const {
     comboQuantities,
     addCombo,
+    decrementCombo,
+    showToast,
     setActiveTableCategory,
     jumpToMenuChapter,
     scrollToSection,
@@ -77,7 +79,7 @@ export function KitchenAndCombos() {
                 <span className="mt-2 font-display text-[19px] text-[#1A0805] group-hover:text-[#B50D2C] transition-colors leading-none whitespace-nowrap">
                   {item.label}
                 </span>
-                <span className="mt-1 font-wide text-[8.5px] font-bold tracking-[0.12em] uppercase text-neutral-400 whitespace-nowrap tabular-nums">
+                <span className="mt-1 font-wide text-[9px] font-bold tracking-[0.12em] uppercase text-neutral-600 whitespace-nowrap tabular-nums">
                   {item.metaLabel}
                 </span>
               </button>
@@ -223,11 +225,19 @@ export function KitchenAndCombos() {
 
                     <button
                       type="button"
-                      onClick={() => addCombo(combo.id)}
-                      className={`w-full py-2.5 px-4 rounded-xl font-wide text-[11px] font-extrabold tracking-[0.08em] inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
+                      onClick={() => {
+                        addCombo(combo.id);
+                        showToast({
+                          message: `Added ${combo.title} to your booking`,
+                          tone: 'success',
+                          actionLabel: 'Undo',
+                          onAction: () => decrementCombo(combo.id),
+                        });
+                      }}
+                      className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl font-wide text-[11px] font-extrabold tracking-[0.08em] inline-flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer ${
                         addedCount > 0
                           ? 'bg-[#B50D2C] text-white'
-                          : 'bg-[#FAF6F0] hover:bg-[#1A0805] text-[#1A0805] hover:text-[#FFD026] border border-neutral-200'
+                          : 'bg-[#FAF6F0] hover:bg-[#1A0805] text-[#1A0805] hover:text-[#FFD026] border border-neutral-300'
                       }`}
                     >
                       {addedCount > 0 ? (

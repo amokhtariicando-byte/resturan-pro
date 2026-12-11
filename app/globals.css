@@ -136,27 +136,58 @@
   will-change: transform;
 }
 
-/* Plate drop bounce on Set Your Own Table */
-@keyframes plate-drop {
+/* Prevent 300ms double-tap zoom delay on interactive controls across iOS/Android */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="tab"],
+[role="slider"] {
+  touch-action: manipulation;
+}
+
+/* Crisp accessible keyboard focus ring without distracting tap rings on touch */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #FFD026;
+  outline-offset: 2px;
+}
+
+/* Plate landing settle & repeat-add pulse on Set Your Own Table (transform-only, zero image jump) */
+@keyframes plate-settle {
   0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.38) translateY(-28px);
+    transform: scale(1.09);
   }
-  65% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(0.95) translateY(3px);
+  45% {
+    transform: scale(0.94);
   }
-  85% {
-    transform: translate(-50%, -50%) scale(1.03) translateY(-1px);
+  75% {
+    transform: scale(1.03);
   }
   100% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1) translateY(0);
+    transform: scale(1);
   }
 }
 
-.animate-plate-drop {
-  animation: plate-drop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-plate-settle {
+  animation: plate-settle 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Subtle flame flicker for logo emblem */
@@ -196,11 +227,17 @@
 
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .animate-marquee,
+  .animate-marquee-fast,
   .animate-marquee-slow,
   .animate-marquee-reverse,
   .animate-ken-burns,
-  .animate-flame {
+  .animate-flame,
+  .animate-plate-settle,
+  .animate-badge-pop {
     animation: none !important;
   }
 }

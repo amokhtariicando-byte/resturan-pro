@@ -19,6 +19,7 @@ export function OffersAndMoods() {
 
   useEffect(() => {
     if (offerPaused) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setOfferIdx((i) => (i + 1) % OFFER_SLIDES.length);
     }, 7800);
@@ -185,37 +186,43 @@ export function OffersAndMoods() {
                   <button
                     type="button"
                     onClick={() => scrollToSection(currentOffer.ctaAction)}
-                    className="px-6 py-2.5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-[11px] font-extrabold tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(0,0,0,0.3)] transition-transform active:scale-95 cursor-pointer"
+                    className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FFD026] hover:bg-[#FFE054] text-[#1A0805] font-wide text-[11px] font-extrabold tracking-[0.14em] uppercase shadow-[0_10px_24px_rgba(0,0,0,0.3)] transition-transform active:scale-95 cursor-pointer"
                   >
                     {currentOffer.ctaLabel}
                   </button>
-                  <span className="font-wide text-[8px] font-bold tracking-[0.2em] uppercase text-[#FFD026]/70">
+                  <span className="font-wide text-[8.5px] font-bold tracking-[0.2em] uppercase text-[#FFD026]/85">
                     WWW.THEWOK.EXAMPLE
                   </span>
                 </div>
               </motion.div>
             </AnimatePresence>
 
-            <span className="hidden md:block absolute bottom-4 right-7 font-wide text-[9px] font-bold tracking-[0.22em] uppercase text-[#FFD026]/65">
+            <span className="hidden md:block absolute bottom-4 right-7 font-wide text-[9px] font-bold tracking-[0.22em] uppercase text-[#FFD026]/80">
               WWW.THEWOK.EXAMPLE
             </span>
           </div>
         </div>
 
-        {/* Dot Indicators */}
-        <div className="mt-4 flex items-center justify-center gap-2">
+        {/* Dot Indicators (≥44px hit height) */}
+        <div className="mt-2 flex items-center justify-center gap-0.5" role="tablist" aria-label="Offers slides">
           {OFFER_SLIDES.map((s, idx) => (
             <button
               key={s.id}
               type="button"
+              role="tab"
+              aria-selected={idx === offerIdx}
               onClick={() => setOfferIdx(idx)}
-              className={`h-2 rounded-full transition-all cursor-pointer ${
-                idx === offerIdx
-                  ? 'w-9 bg-[#B50D2C]'
-                  : 'w-2 bg-[#B50D2C]/25 hover:bg-[#B50D2C]/50'
-              }`}
+              className="min-h-[44px] min-w-[36px] inline-flex items-center justify-center cursor-pointer"
               aria-label={`View offer ${idx + 1}: ${s.headlineTop}`}
-            />
+            >
+              <span
+                className={`h-2 rounded-full transition-all ${
+                  idx === offerIdx
+                    ? 'w-9 bg-[#B50D2C]'
+                    : 'w-2.5 bg-[#B50D2C]/30 hover:bg-[#B50D2C]/55'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
@@ -248,11 +255,21 @@ export function OffersAndMoods() {
                   return (
                     <article
                       key={uniqueKey}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isOpen}
+                      aria-label={`${card.title} (${card.whenLabel})`}
                       onMouseEnter={() => setActiveMoodKey(uniqueKey)}
                       onMouseLeave={() => setActiveMoodKey(null)}
                       onClick={() =>
                         setActiveMoodKey((prev) => (prev === uniqueKey ? null : uniqueKey))
                       }
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveMoodKey((prev) => (prev === uniqueKey ? null : uniqueKey));
+                        }
+                      }}
                       style={{
                         transform: isOpen
                           ? 'rotate(0deg) translateY(-8px)'

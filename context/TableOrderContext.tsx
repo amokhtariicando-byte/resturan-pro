@@ -34,6 +34,21 @@ export interface ConfirmedReservation {
   createdAt: string;
 }
 
+export interface ToastItem {
+  id: string;
+  message: string;
+  tone?: 'info' | 'success';
+  actionLabel?: string;
+  onAction?: () => void;
+}
+
+export interface TableSnapshot {
+  dishQuantities: Record<string, number>;
+  comboQuantities: Record<string, number>;
+  cocktailQuantities: Record<string, number>;
+  placedDishIds: string[];
+}
+
 interface TableOrderContextValue {
   dishQuantities: Record<string, number>;
   comboQuantities: Record<string, number>;
@@ -50,6 +65,12 @@ interface TableOrderContextValue {
   addCocktail: (cocktailId: string) => void;
   decrementCocktail: (cocktailId: string) => void;
   clearTable: () => void;
+  restoreTableSnapshot: (snapshot: TableSnapshot) => void;
+
+  // Global feedback toast queue
+  toasts: ToastItem[];
+  showToast: (toast: Omit<ToastItem, 'id'>) => void;
+  dismissToast: (id: string) => void;
 
   // Cross-section navigation & UI coordination
   activeTableCategory: TableCategoryId;
@@ -84,6 +105,7 @@ export function TableOrderProvider({ children }: { children: React.ReactNode }) 
   const [cocktailQuantities, setCocktailQuantities] = useState<Record<string, number>>({});
   const [placedDishIds, setPlacedDishIds] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const [activeTableCategory, setActiveTableCategory] = useState<TableCategoryId>('to-start');
   const [requestedMenuChapter, setRequestedMenuChapter] = useState<number | null>(null);
@@ -134,6 +156,18 @@ export function TableOrderProvider({ children }: { children: React.ReactNode }) 
       // ignore storage quota errors
     }
   }, [dishQuantities, comboQuantities, cocktailQuantities, placedDishIds, hydrated]);
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const showToast = useCallback((toast: Omit<ToastItem, 'id'>) => {
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    setToasts((prev) => [...prev.slice(-1), { ...toast, id }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, toast.actionLabel ? 4600 : 2800);
+  }, []);
 
   const addDish = useCallback((dishId: string, qty = 1) => {
     setDishQuantities((prev) => ({
@@ -192,10 +226,20 @@ export function TableOrderProvider({ children }: { children: React.ReactNode }) 
     setPlacedDishIds([]);
   }, []);
 
+  const restoreTableSnapshot = useCallback((snapshot: TableSnapshot) => {
+    setDishQuantities(snapshot.dishQuantities);
+    setComboQuantities(snapshot.comboQuantities);
+    setCocktailQuantities(snapshot.cocktailQuantities);
+    setPlacedDishIds(snapshot.placedDishIds);
+  }, []);
+
   const scrollToSection = useCallback((sectionId: string) => {
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     }
   }, []);
 
@@ -203,7 +247,10 @@ export function TableOrderProvider({ children }: { children: React.ReactNode }) 
     setRequestedMenuChapter(chapterIdx);
     const el = document.getElementById('menu-book');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const prefersReduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
     }
   }, []);
 
@@ -299,6 +346,10 @@ export function TableOrderProvider({ children }: { children: React.ReactNode }) 
       addCocktail,
       decrementCocktail,
       clearTable,
+      restoreTableSnapshot,
+      toasts,
+      showToast,
+      dismissToast,
       activeTableCategory,
       setActiveTableCategory,
       requestedMenuChapter,
@@ -330,6 +381,10 @@ export function TableOrderProvider({ children }: { children: React.ReactNode }) 
       addCocktail,
       decrementCocktail,
       clearTable,
+      restoreTableSnapshot,
+      toasts,
+      showToast,
+      dismissToast,
       activeTableCategory,
       requestedMenuChapter,
       jumpToMenuChapter,

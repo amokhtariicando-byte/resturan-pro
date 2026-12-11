@@ -38,12 +38,12 @@ export function Footer() {
             <h3 className="font-wide text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#F8B86A] mb-2.5">
               EXPLORE
             </h3>
-            <ul className="space-y-2 text-[#F5EFE4]/90 font-medium">
+            <ul className="space-y-0.5 sm:space-y-2 text-[#F5EFE4] font-medium">
               <li>
                 <button
                   type="button"
                   onClick={() => scrollToSection('menu-book')}
-                  className="hover:text-[#FFD026] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#FFD026] transition-colors cursor-pointer"
                 >
                   Food menu
                 </button>
@@ -52,7 +52,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('cocktails')}
-                  className="hover:text-[#FFD026] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#FFD026] transition-colors cursor-pointer"
                 >
                   Drinks
                 </button>
@@ -61,7 +61,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('the-kitchen')}
-                  className="hover:text-[#FFD026] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#FFD026] transition-colors cursor-pointer"
                 >
                   Offers
                 </button>
@@ -71,15 +71,15 @@ export function Footer() {
 
           {/* RESERVATIONS */}
           <div className="lg:col-span-3">
-            <h3 className="font-wide text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#F8B86A] mb-3">
+            <h3 className="font-wide text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#F8B86A] mb-2.5 sm:mb-3">
               RESERVATIONS
             </h3>
-            <ul className="space-y-2 text-[#F5EFE4]/90 font-medium">
+            <ul className="space-y-0.5 sm:space-y-2 text-[#F5EFE4] font-medium">
               <li>
                 <button
                   type="button"
                   onClick={() => scrollToSection('booking')}
-                  className="hover:text-[#FFD026] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#FFD026] transition-colors cursor-pointer"
                 >
                   Book a table
                 </button>
@@ -88,7 +88,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => setSeat3DModalOpen(true)}
-                  className="hover:text-[#FFD026] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#FFD026] transition-colors cursor-pointer"
                 >
                   Book in 3D view
                 </button>
@@ -97,7 +97,7 @@ export function Footer() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('dining-strips')}
-                  className="hover:text-[#FFD026] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 inline-flex items-center hover:text-[#FFD026] transition-colors cursor-pointer"
                 >
                   Photo credits
                 </button>
@@ -110,20 +110,20 @@ export function Footer() {
             <h3 className="font-wide text-[9.5px] sm:text-[10px] font-extrabold tracking-[0.22em] uppercase text-[#F8B86A] mb-2.5">
               FIND US
             </h3>
-            <p className="text-[#F5EFE4]/90 leading-relaxed">
+            <p className="text-[#F5EFE4]/95 leading-relaxed">
               {RESTAURANT_INFO.address}
-              <span className="block text-[#F5EFE4]/75">{RESTAURANT_INFO.city}</span>
+              <span className="block text-[#F5EFE4]/85">{RESTAURANT_INFO.city}</span>
             </p>
-            <p className="text-[#F5EFE4]/90 tabular-nums">
-              <a href={`mailto:${RESTAURANT_INFO.email}`} className="hover:text-[#FFD026]">
+            <p className="text-[#F5EFE4]/95 tabular-nums">
+              <a href={`mailto:${RESTAURANT_INFO.email}`} className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-[#FFD026]">
                 {RESTAURANT_INFO.email}
               </a>{' '}
-              <span className="ml-2 text-[#F5EFE4]/85">{RESTAURANT_INFO.phone}</span>
+              <span className="ml-2 text-[#F5EFE4]/90">{RESTAURANT_INFO.phone}</span>
             </p>
             <button
               type="button"
               onClick={() => scrollToSection('hero-table')}
-              className="inline-flex items-center gap-1 text-[#F5EFE4] hover:text-[#FFD026] font-semibold transition-colors cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-[#F5EFE4] hover:text-[#FFD026] font-semibold transition-colors cursor-pointer"
             >
               <span>Instagram</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -131,7 +131,7 @@ export function Footer() {
           </div>
 
           {/* HOURS */}
-          <div className="col-span-2 lg:col-span-3 space-y-1 text-[#F5EFE4]/85 lg:pt-6">
+          <div className="col-span-2 lg:col-span-3 space-y-1 text-[#F5EFE4]/90 lg:pt-6">
             <div>Mon · Closed</div>
             <div>Tue–Thu · 6:30 PM – 1 AM</div>
             <div>Fri–Sat · 6:30 PM – 2 AM</div>
@@ -140,7 +140,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Legal Line */}
-        <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[10.5px] sm:text-xs text-[#F5EFE4]/75">
+        <div className="pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] sm:text-xs text-[#F5EFE4]/85 pb-[env(safe-area-inset-bottom)]">
           <p>© 2026 The Wok · Bar &amp; Kitchen. All rights reserved.</p>
           <p>Please drink responsibly.</p>
         </div>
