@@ -1,0 +1,6 @@
+{
+  "name": "The Wok — Chinese Kitchen & Cocktail Bar",
+  "description": "The Wok — Chinese kitchen by the sea. Explore our rotating signature tasting table, build your own pre-order, flip through our 3D menu book, discover cocktails, and reserve your seat in 3D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

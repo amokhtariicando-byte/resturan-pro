@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --font-display: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-wide: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-script: var(--font-caveat), "Caveat", cursive;
+}
+
+:root {
+  --brand-crimson: #9E132B;
+  --brand-crimson-bright: #B50D2C;
+  --brand-yellow: #FFD026;
+  --brand-orange: #FF4D1A;
+  --surface-espresso: #1A0805;
+  --surface-linen: #EFE5D4;
+  --surface-paper: #F6EFE2;
+}
+
+/* Woven linen cloth texture for Hero Rotating Table & Set Your Own Table */
+.linen-cloth {
+  background-color: #EAE0CC;
+  background-image:
+    radial-gradient(circle at 32% 28%, rgba(255, 252, 245, 0.72) 0%, rgba(232, 218, 195, 0.35) 55%, rgba(196, 175, 145, 0.42) 100%),
+    repeating-linear-gradient(0deg, rgba(122, 96, 66, 0.055) 0px, rgba(122, 96, 66, 0.055) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(90deg, rgba(122, 96, 66, 0.055) 0px, rgba(122, 96, 66, 0.055) 1px, transparent 1px, transparent 4px);
+}
+
+/* Warm paper texture for 3D Menu Book leaves */
+.menu-paper {
+  background-color: #F4ECDD;
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 252, 245, 0.65) 0%, rgba(226, 212, 188, 0.45) 100%),
+    repeating-linear-gradient(0deg, rgba(120, 95, 65, 0.025) 0px, rgba(120, 95, 65, 0.025) 1px, transparent 1px, transparent 5px);
+}
+
+/* Crimson wood-grain radial burst for Offers Slider */
+.crimson-wood-burst {
+  background-color: #7D0A1E;
+  background-image:
+    repeating-conic-gradient(from 0deg at 64% 50%, rgba(255, 208, 38, 0.06) 0deg 10deg, transparent 10deg 20deg),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0px, rgba(0, 0, 0, 0.14) 2px, transparent 2px, transparent 46px),
+    radial-gradient(circle at 65% 50%, #A9122B 0%, #6D081B 62%, #470410 100%);
+}
+
+/* Dotted price leader for Menu Book */
+.dotted-leader {
+  background-image: radial-gradient(circle, rgba(130, 82, 68, 0.45) 1px, transparent 1.2px);
+  background-position: bottom;
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+}
+
+/* Outlined display text for Fire & Steam kinetic background */
+.text-outline-crimson {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(181, 13, 44, 0.42);
+}
+
+.text-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(217, 119, 6, 0.36);
+}
+
+/* Pure CSS 3D helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Marquee animations */
+@keyframes wok-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes wok-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: wok-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-fast {
+  animation: wok-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  animation: wok-marquee 72s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: wok-marquee-reverse 66s linear infinite;
+  will-change: transform;
+}
+
+.pause-on-hover:hover,
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+/* Subtle Ken Burns motion for kitchen frames */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Plate drop bounce on Set Your Own Table */
+@keyframes plate-drop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.38) translateY(-28px);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.95) translateY(3px);
+  }
+  85% {
+    transform: translate(-50%, -50%) scale(1.03) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) translateY(0);
+  }
+}
+
+.animate-plate-drop {
+  animation: plate-drop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle flame flicker for logo emblem */
+@keyframes flame-flicker {
+  0%, 100% {
+    transform: scaleY(1) skewX(0deg);
+    filter: drop-shadow(0 0 10px rgba(255, 130, 30, 0.7));
+  }
+  35% {
+    transform: scaleY(1.08) skewX(-3deg);
+    filter: drop-shadow(0 0 16px rgba(255, 180, 38, 0.9));
+  }
+  70% {
+    transform: scaleY(0.95) skewX(2.5deg);
+    filter: drop-shadow(0 0 12px rgba(255, 80, 20, 0.75));
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.9s ease-in-out infinite;
+}
+
+/* Custom scrollbar hiding for horizontal chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tabular figures for all pricing & counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-marquee-reverse,
+  .animate-ken-burns,
+  .animate-flame {
+    animation: none !important;
+  }
+}
